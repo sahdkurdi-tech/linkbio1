@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>لینکەکانم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
+    <link id="themeStylesheet" rel="stylesheet" href="bio-style.css">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+</head>
+<body>
+    <div class="glass-container">
+        
+        <div class="logo-wrapper">
+            <img src="logo.png" alt="لۆگۆ" class="main-logo">
+        </div>
+        
+        <h1 id="bioTitle">
+            <span class="skeleton skeleton-title"></span>
+        </h1>
+        
+        <p id="bioDesc">
+            <span class="skeleton skeleton-desc"></span>
+        </p>
+        
+        <div class="zikr-container">
+            <div class="zikr-badge" id="zikrText">سُبْحَانَ اللَّهِ</div>
+        </div>
+        
+        <div id="publicLinksContainer" class="links-wrapper">
+            <div class="skeleton skeleton-btn"></div>
+            <div class="skeleton skeleton-btn"></div>
+            <div class="skeleton skeleton-btn"></div>
+        </div>
+    </div>
+    
+    <div class="theme-switcher">
+        <button id="themeToggleBtn" class="theme-btn">🎨</button>
+        <div id="themeMenu" class="theme-menu">
+            <button class="theme-option" data-theme="bio-style.css">شینی مۆدێرن 🌊</button>
+            <button class="theme-option" data-theme="theme-dark.css">تاریکی درەوشاوە 🌌</button>
+            <button class="theme-option" data-theme="theme-gold.css">زێڕینی شاهانە ✨</button>
+        </div>
+    </div>
+    
+    <script type="module" src="public.js"></script>
+    
+    <script>
+        // ==========================================
+        // کۆدی تایبەت بە زیکرەکان
+        // ==========================================
+        const zikrs = [
+            "سُبْحَانَ اللَّهِ",
+            "وَالْحَمْدُ لِلَّهِ",
+            "وَلَا إِلَهَ إِلَّا اللَّهُ",
+            "وَاللَّهُ أَكْبَرُ",
+            "وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاَللَّهِ",
+            "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+            "سُبْحَانَ اللَّهِ الْعَظِيمِ",
+            "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ",
+            "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",
+        ];
+        let currentZikr = 0;
+        const zikrElement = document.getElementById('zikrText');
+
+        setTimeout(() => {
+            zikrElement.style.opacity = 1;
+            zikrElement.style.transform = 'translateY(0)';
+        }, 100);
+
+        setInterval(() => {
+            zikrElement.style.opacity = 0;
+            zikrElement.style.transform = 'translateY(-10px)';
+
+            setTimeout(() => {
+                currentZikr = (currentZikr + 1) % zikrs.length;
+                zikrElement.innerText = zikrs[currentZikr];
+                
+                zikrElement.style.transform = 'translateY(10px)';
+                
+                setTimeout(() => {
+                    zikrElement.style.opacity = 1;
+                    zikrElement.style.transform = 'translateY(0)';
+                }, 50);
+                
+            }, 500); 
+        }, 3500);
+
+        // ==========================================
+        // کۆدی تایبەت بە گۆڕینی ستایلەکان (Theme Switcher)
+        // ==========================================
+        const themeLink = document.getElementById('themeStylesheet');
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const themeMenu = document.getElementById('themeMenu');
+        const themeOptions = document.querySelectorAll('.theme-option');
+
+        // هێنانی ستایلە خەزنکراوەکە (بۆ ئەوەی هەر بەو جۆرە بمێنێتەوە کە هەڵیبژاردووە)
+        const savedTheme = localStorage.getItem('selectedTheme') || 'bio-style.css';
+        themeLink.href = savedTheme;
+
+        // کردنەوە و داخستنی لیستی ستایلەکان
+        themeToggleBtn.addEventListener('click', () => {
+            themeMenu.classList.toggle('show-menu');
+        });
+
+        // گۆڕینی فایلی CSS کاتێک ستایلێک هەڵدەبژێردرێت و خەزنکردنی لە براوسەردا
+        themeOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                const newTheme = option.getAttribute('data-theme');
+                themeLink.href = newTheme;
+                localStorage.setItem('selectedTheme', newTheme);
+                themeMenu.classList.remove('show-menu'); // داخستنی لیستەکە دوای هەڵبژاردن
+            });
+        });
+
+        // داخستنی لیستەکە گەر کلیک لە دەرەوەی لیستەکە کرا
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.theme-switcher')) {
+                themeMenu.classList.remove('show-menu');
+            }
+        });
+    </script>
+</body>
+</html>

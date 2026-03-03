@@ -1,0 +1,358 @@
+/* هێنانی فۆنتە ناوخۆییەکەت */
+@font-face {
+    font-family: 'NRT';
+    src: url('NRT-Reg.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    --primary-color: #0ea5e9; /* شینی مۆدێرن */
+    --secondary-color: #10b981; /* سەوزی کاڵ بۆ جوانی */
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --card-bg: rgba(255, 255, 255, 0.75); /* شووشەیی */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    /* باکگراوندێکی جوڵاوی مۆدێرن */
+    background: linear-gradient(-45deg, #f0f9ff, #e0f2fe, #dcfce7, #f1f5f9);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    direction: rtl;
+    font-family: 'NRT', sans-serif;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ========================================
+   ١. دیزاینی کارتی سەرەکی بە ڕووناکییە سووڕاوەکەیەوە
+   ======================================== */
+.glass-container {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    padding: 50px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 35px;
+    animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    z-index: 1;
+    overflow: hidden;
+}
+
+.glass-container::before {
+    content: '';
+    position: absolute;
+    width: 250%;
+    height: 250%;
+    top: -75%;
+    left: -75%;
+    background: conic-gradient(
+        transparent 0%, 
+        transparent 35%, 
+        var(--primary-color) 50%, 
+        transparent 55%, 
+        transparent 85%, 
+        var(--secondary-color) 100%
+    );
+    animation: spinLight 6s linear infinite;
+    z-index: -2;
+}
+
+.glass-container::after {
+    content: '';
+    position: absolute;
+    inset: 3px; 
+    background: #ffffff; 
+    border-radius: 33px; 
+    z-index: -1;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================
+   ٢. دیزاینی لۆگۆکە
+   ======================================== */
+.logo-wrapper {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.logo-wrapper::before {
+    content: '';
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    background: conic-gradient(
+        transparent 0%, 
+        transparent 35%, 
+        var(--primary-color) 50%, 
+        transparent 55%, 
+        transparent 85%, 
+        var(--secondary-color) 100%
+    );
+    animation: spinLight 3s linear infinite;
+}
+
+.logo-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 4px; 
+    background: #ffffff;
+    border-radius: 50%;
+}
+
+.main-logo {
+    position: relative;
+    z-index: 10;
+    width: 102px;
+    height: 102px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+@keyframes spinLight {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+h1 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: var(--text-main);
+    text-align: center;
+}
+
+p {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* ========================================
+   ٣. دیزاینی زیکرەکان
+   ======================================== */
+.zikr-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 35px;
+    width: 100%;
+    height: 50px;
+}
+
+.zikr-badge {
+    background: transparent;
+    border: none;
+    padding: 5px 15px;
+    color: #0369a1;
+    font-size: 26px; /* کەمێک فۆنتەکەیم گەورە کردووە چونکە چوارچێوەی نەماوە */
+    font-family: 'Amiri Quran', serif;
+    line-height: 1.8;
+    transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    opacity: 0;
+    transform: translateY(10px);
+    /* سێبەرێکی سپی دەداتە تێکستەکە بۆ ئەوەی لەسەر شینەکە دیار بێت */
+    text-shadow: 0 2px 15px rgba(255, 255, 255, 1), 0 0 5px rgba(255, 255, 255, 0.8);
+}
+/* ========================================
+   ٤. دیزاینی دوگمەکان بۆ خەڵک (Glow Aura)
+   ======================================== */
+.links-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* کەمێک بۆشایی زیاتر بۆ جوانی دەرکەوتنی ڕووناکییەکە */
+    z-index: 5;
+}
+
+.link-btn {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 62px;
+    color: var(--text-main);
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 17px;
+    font-weight: bold;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: 1;
+    background: transparent;
+    border: none;
+    
+    animation: slideUp 0.6s ease forwards;
+    opacity: 0;
+    transform: translateY(15px);
+}
+
+/* هێڵە ڕەنگاوڕەنگەکەی دەوری دوگمەکە کە بە نەرمی دەڕوات */
+.link-btn::before {
+    content: '';
+    position: absolute;
+    inset: -2px; /* ئەستووری هێڵەکە */
+    border-radius: 22px;
+    background: linear-gradient(
+        90deg, 
+        var(--primary-color), 
+        var(--secondary-color), 
+        #3b82f6, /* شینێکی تر بۆ تێکەڵاوییەکی جوانتر */
+        var(--primary-color)
+    );
+    background-size: 300% 300%;
+    animation: smoothFlow 4s linear infinite;
+    z-index: -2;
+    opacity: 0.65;
+    transition: all 0.4s ease;
+}
+
+/* باکگراوندی ناوەوەی دوگمەکە */
+.link-btn::after {
+    content: '';
+    position: absolute;
+    inset: 1px; /* تەنیا 1px هێڵ لە دەوری جێدەهێڵێت */
+    background: rgba(255, 255, 255, 0.93);
+    border-radius: 19px;
+    z-index: -1;
+    transition: all 0.4s ease;
+}
+
+/* ئەفێکتی سەرنجڕاکێشی کاتی چوونە سەر دوگمەکە (Hover) */
+.link-btn:hover, .link-btn:active {
+    transform: translateY(-4px) scale(1.01);
+    color: var(--primary-color);
+    letter-spacing: 0.5px;
+}
+
+/* لێرەدا ڕووناکییەکە دەبێت بە سێبەرێکی درەوشاوە (Glow) */
+.link-btn:hover::before, .link-btn:active::before {
+    opacity: 1;
+    filter: blur(10px); /* ئەمەیە کە نهێنی جوانییەکەیەتی! وەک لایت بڵاودەبێتەوە */
+    inset: -3px;
+}
+
+/* ناوەوەی دوگمەکە دەبێتە سپی پڕ */
+.link-btn:hover::after, .link-btn:active::after {
+    background: #ffffff;
+}
+
+/* کاتی دەرکەوتنی دوگمەکان */
+.link-btn:nth-child(1) { animation-delay: 0.1s; }
+.link-btn:nth-child(2) { animation-delay: 0.2s; }
+.link-btn:nth-child(3) { animation-delay: 0.3s; }
+.link-btn:nth-child(4) { animation-delay: 0.4s; }
+.link-btn:nth-child(5) { animation-delay: 0.5s; }
+.link-btn:nth-child(6) { animation-delay: 0.6s; }
+.link-btn:nth-child(7) { animation-delay: 0.7s; }
+.link-btn:nth-child(8) { animation-delay: 0.8s; }
+.link-btn:nth-child(9) { animation-delay: 0.9s; }
+.link-btn:nth-child(10) { animation-delay: 1.0s; }
+
+/* ئەنیمەیشنی ڕۆیشتنی ڕەنگەکان (بە پانی نەک سووڕانەوە) */
+@keyframes smoothFlow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+@keyframes slideUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================
+   ٥. دیزاینی لۆدینگ (Skeleton Shimmer)
+   ======================================== */
+.skeleton {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.4);
+    display: inline-block;
+}
+
+.skeleton::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    transform: translateX(100%);
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.7) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    100% { transform: translateX(-100%); }
+}
+
+.skeleton-title {
+    width: 160px;
+    height: 24px;
+    border-radius: 12px;
+    margin: 0 auto;
+}
+
+.skeleton-desc {
+    width: 220px;
+    height: 16px;
+    border-radius: 8px;
+    margin: 0 auto;
+}
+
+.skeleton-btn {
+    width: 100%;
+    height: 60px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.6);
+}
+
+/* ========================================
+   ٦. دیزاینی دوگمەی گۆڕینی ستایلەکان
+   ======================================== */
+.theme-switcher { position: fixed; bottom: 25px; left: 25px; z-index: 100; direction: rtl; }
+.theme-btn { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.5); color: var(--text-main); padding: 12px 18px; border-radius: 25px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); cursor: pointer; font-family: 'NRT', sans-serif; font-weight: bold; font-size: 15px; transition: all 0.3s ease; }
+.theme-btn:hover { background: #ffffff; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(14, 165, 233, 0.2); }
+.theme-menu { position: absolute; bottom: 60px; left: 0; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(15px); border-radius: 15px; padding: 10px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); opacity: 0; visibility: hidden; transform: translateY(10px); transition: 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); width: max-content; border: 1px solid rgba(255, 255, 255, 0.6); }
+.theme-menu.show-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+.theme-option { background: transparent; border: none; padding: 10px 15px; text-align: right; font-family: 'NRT', sans-serif; font-size: 15px; border-radius: 10px; cursor: pointer; transition: 0.2s; color: var(--text-main); font-weight: bold; }
+.theme-option:hover { background: rgba(14, 165, 233, 0.1); color: var(--primary-color); }
+.category-header { width: 100%; text-align: right; font-size: 19px; font-weight: bold; color: var(--primary-color); margin: 15px 0 5px 0; padding-right: 15px; border-right: 4px solid var(--primary-color); }

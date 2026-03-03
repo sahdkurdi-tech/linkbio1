@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>داشبۆردی بەڕێوەبردن</title>
+    <link id="dashThemeStylesheet" rel="stylesheet" href="dash-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+</head>
+<body>
+    
+    <div class="top-nav">
+        <div class="nav-content">
+            <h2 class="dash-title">⚙️ داشبۆرد</h2>
+            
+            <div class="nav-actions">
+                <div class="theme-switcher">
+                    <button id="themeToggleBtn" class="theme-btn">🎨</button>
+                    <div id="themeMenu" class="theme-menu">
+                        <button class="theme-option" data-theme="dash-style.css">پاک و خاوێن ⚪</button>
+                        <button class="theme-option" data-theme="dash-dark.css">تاریکی پڕۆ 🌙</button>
+                        <button class="theme-option" data-theme="dash-glass.css">شووشەیی 🔮</button>
+                    </div>
+                </div>
+                
+                <button id="logoutBtn" class="logout-btn">چوونەدەرەوە 🚪</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="mobile-container">
+
+        <div class="dashboard-card" style="text-align: center; border: 2px solid var(--border);">
+            <div class="card-header" style="justify-content: center; border-bottom: none; padding-bottom: 0;">
+                <h3 style="color: var(--text-muted); font-size: 16px;">📊 کۆی گشتی سەردانیکەران</h3>
+            </div>
+            <p style="font-size: 32px; font-weight: bold; color: var(--primary); margin: 15px 0 5px 0;">
+                👁️ <span id="viewCount">0</span>
+            </p>
+        </div>
+
+        <div class="dashboard-card highlight-card">
+            <div class="card-header">
+                <h3>✏️ زانیارییەکانی پەڕەکە</h3>
+            </div>
+            <div class="input-group">
+                <label>ناوی پەڕە:</label>
+                <input type="text" id="pageTitleInput" placeholder="نموونە: ڕێکخراوی مرۆڤدۆستان">
+            </div>
+            <div class="input-group">
+                <label>وەسفی پەڕە:</label>
+                <input type="text" id="pageDescInput" placeholder="نموونە: بەخێربێن بۆ پەڕەی سیستەمەکان...">
+            </div>
+        </div>
+        
+        <div class="dashboard-card primary-card">
+            <div class="card-header">
+                <h3>➕ زیادکردنی نوێ</h3>
+            </div>
+            
+            <div class="radio-group">
+                <label class="radio-label">
+                    <input type="radio" name="itemType" value="link" checked> 
+                    <span class="radio-text">🔗 لینک</span>
+                </label>
+                <label class="radio-label category-radio">
+                    <input type="radio" name="itemType" value="category"> 
+                    <span class="radio-text">📁 سەردێڕ (بەش)</span>
+                </label>
+            </div>
+
+            <input type="text" id="linkTitle" placeholder="ناوی دوگمەکە / یان ناوی سەردێڕ">
+            <input type="url" id="linkUrl" placeholder="لینک لێرە دابنێ (https://...)">
+            <button id="addBtn" class="main-btn">پاشەکەوتکردن</button>
+        </div>
+        
+        <div class="dashboard-card list-card">
+            <div class="card-header" style="border-bottom: none; padding-bottom: 0;">
+                <h3>📋 لینکەکانی ئێستا</h3>
+                <p class="subtitle">(نیشانەی ☰ ڕابکێشە بۆ گۆڕینی ڕیزبەندی)</p>
+            </div>
+            <div id="linksContainer" class="sortable-list"></div>
+        </div>
+
+        <button id="publishBtn" class="publish-btn">🚀 بڵاوکردنەوە (Publish)</button>
+
+        <div id="shareSection" class="dashboard-card success-card" style="display: none;">
+            <h3 id="shareTitle" class="success-title" style="color: var(--text-main);">بەستەری پەڕەکەت 🌐</h3>
+            <input type="text" id="publicLink" readonly class="readonly-input">
+            
+            <div class="btn-group">
+                <button id="copyBtn" class="secondary-btn">کۆپیکردن</button>
+                <button id="openBtn" class="secondary-btn">کردنەوە</button>
+            </div>
+            <button id="shareBtn" class="dark-btn">شەیرکردن (Share) 📤</button>
+
+            <div class="qr-section">
+                <h4>بارکۆدی پەڕەکەت (QR Code)</h4>
+                <div class="qr-img-wrapper">
+                    <img id="qrImage" src="" alt="QR Code">
+                </div>
+                <button id="downloadQrBtn" class="primary-btn">داگرتنی بارکۆد 📥</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    <script type="module" src="dashboard.js"></script>
+    
+    <script>
+        const dashThemeLink = document.getElementById('dashThemeStylesheet');
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const themeMenu = document.getElementById('themeMenu');
+        const themeOptions = document.querySelectorAll('.theme-option');
+
+        const savedDashTheme = localStorage.getItem('selectedDashTheme') || 'dash-style.css';
+        dashThemeLink.href = savedDashTheme;
+
+        themeToggleBtn.addEventListener('click', () => {
+            themeMenu.classList.toggle('show-menu');
+        });
+
+        themeOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                const newTheme = option.getAttribute('data-theme');
+                dashThemeLink.href = newTheme;
+                localStorage.setItem('selectedDashTheme', newTheme);
+                themeMenu.classList.remove('show-menu');
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.theme-switcher')) {
+                themeMenu.classList.remove('show-menu');
+            }
+        });
+    </script>
+</body>
+</html>
